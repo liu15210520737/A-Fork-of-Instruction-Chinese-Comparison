@@ -1,0 +1,68 @@
+name: 构建与发布
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: false
+
+      - uses: actions/cache@v4
+        with:
+          path: .build-cache
+          key: ${{ runner.os }}-zhcommandhints-build-v1
+          restore-keys: ${{ runner.os }}-zhcommandhints-build-
+
+      - name: 检查词条与版本
+        run: python3 scripts/validate_profile.py
+
+      - name: 从源码构建全部版本
+        run: python3 scripts/build_all.py
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: zh-command-hints-jars
+          path: dist/*.jar
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: github.ref_type == 'tag' && startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: zh-command-hints-jars
+          path: dist
+
+      - name: 发布 Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          gh release create "$TAG" dist/*.jar \
+            --title "指令汉语对照 $TAG" \
+            --notes "## ClientCommands 适配"$'\n\n'"以 ClientCommands 2.16.5 的指令树为基准，新增根指令、静态子指令、常用选项和双人游戏的中文提示，并加入 ClientCommands 指令树分组。"$'\n\n'"四个 Minecraft 版本区间的 JAR 均已通过词条覆盖检查和源码编译验证。请按游戏版本选择对应文件。" \
+            --verify-tag
