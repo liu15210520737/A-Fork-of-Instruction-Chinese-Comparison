@@ -33,7 +33,7 @@ final class ArgumentLabels {
                 case "y=" -> "起点 Y 坐标";
                 case "z=" -> "起点 Z 坐标";
                 case "x_rotation=" -> "俯仰角范围";
-                case "y_rotation=" -> "水平角范围";
+                case "y_rotation=" -> "水平旋转范围";
                 default -> null;
             };
         }
@@ -88,9 +88,9 @@ final class ArgumentLabels {
             case "difficulty hard" -> "困难难度";
             case "fill replace", "setblock replace", "clone replace" -> "替换";
             case "fill destroy", "setblock destroy", "clone destroy" -> "破坏原方块";
-            case "fill keep", "setblock keep", "clone keep" -> "保留空气";
-            case "fill hollow", "setblock hollow", "clone hollow" -> "中空填充";
-            case "fill outline", "setblock outline", "clone outline" -> "仅填充轮廓";
+            case "fill keep", "setblock keep", "clone keep" -> "只填充空气";
+            case "fill hollow", "setblock hollow", "clone hollow" -> "只填充外壳";
+            case "fill outline", "setblock outline", "clone outline" -> "仅填充外壳";
             default -> null;
         };
         if (literal != null) return literal;

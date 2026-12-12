@@ -40,10 +40,9 @@ public final class CommandLabels {
             // WorldEdit commands used with schematic workflows
             Map.entry("/schem", "管理蓝图"), Map.entry("/schematic", "管理蓝图"),
             Map.entry("/paste", "粘贴剪贴板"), Map.entry("/copy", "复制选区"),
-            Map.entry("/cut", "剪切选区"), Map.entry("/rotate", "旋转剪贴板"),
-            Map.entry("/flip", "翻转剪贴板"), Map.entry("/wand", "获取选区工具"),
+            Map.entry("/cut", "剪切选区"), Map.entry("/rotate", "旋转选区"),
+            Map.entry("/flip", "翻转选区"), Map.entry("/wand", "获取选区工具"),
             Map.entry("/hpos1", "瞄准选区第一点"), Map.entry("/hpos2", "瞄准选区第二点"));
-
     private static final Map<String, Map<String, String>> SUBCOMMANDS = Map.ofEntries(
             Map.entry("carpet", Map.ofEntries(
                     Map.entry("list", "列出地毯规则"), Map.entry("setdefault", "保存规则默认值"),
@@ -74,7 +73,7 @@ public final class CommandLabels {
             Map.entry("raid", Map.of("list", "列出袭击", "tracking", "追踪袭击")),
             Map.entry("refresh", Map.of("inventory", "刷新物品栏", "chunk", "刷新区块")),
             Map.entry("lifetime", Map.of("tracking", "追踪存活时间", "filter", "设置实体筛选器", "recorder", "数据记录器")),
-            Map.entry("/schem", Map.of("load", "加载蓝图", "save", "保存蓝图", "list", "列出蓝图", "formats", "蓝图格式")));
+            Map.entry("/schem", Map.of("load", "加载蓝图", "save", "保存蓝图", "list", "蓝图列表", "formats", "蓝图格式")));
     private static final Map<String, String> ACTION_MODES = Map.of(
             "once", "执行一次", "continuous", "持续执行", "interval", "间隔执行");
 
@@ -139,6 +138,25 @@ public final class CommandLabels {
         if (label != null) return label;
         label = ProfileLabels.get(String.join("/", words), key);
         if (label != null) return label;
+        // ClientCommands places a few literals after dynamic arguments. Only fall back
+        // for those known branches so arbitrary argument values are never wildcards.
+        if (words.length == 3 && words[0].equals("ccreativetab") && words[1].equals("modify")) {
+            label = ProfileLabels.get("ccreativetab/modify", key);
+            if (label != null) return label;
+        }
+        if (words.length == 3 && words[0].equals("ckit") && words[1].equals("load")) {
+            label = ProfileLabels.get("ckit/load", key);
+            if (label != null) return label;
+        }
+        if (words[0].equals("cparticle")) {
+            label = ProfileLabels.get("cparticle", key);
+            if (label != null) return label;
+        }
+        if (words.length == 7 && words[0].equals("cchorus") && words[1].equals("setgoal")
+                && words[3].equals("block")) {
+            label = ProfileLabels.get("cchorus/" + words[2] + "/block", key);
+            if (label != null) return label;
+        }
         if (path.equals("carpet") || path.equals("carpet setdefault") || path.equals("carpet removedefault")) {
             return ProfileLabels.carpetRule(key);
         }
