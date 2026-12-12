@@ -64,5 +64,5 @@ jobs:
           gh release create "$TAG" dist/*.jar \
             --repo "$GITHUB_REPOSITORY" \
             --title "指令汉语对照 $TAG" \
-            --notes "## WorldEdit 适配"$'\n\n'"以 WorldEdit 7.4.6 的核心指令树为基准，覆盖根指令、别名、静态子指令、声明选项和常见枚举参数，支持单斜杠、双斜杠及 worldedit 命名空间指令，并加入完整的 WorldEdit 指令树分组。"$'\n\n'"四个 Minecraft 版本区间的 JAR 均已通过词条覆盖检查和源码编译验证。请按游戏版本选择对应文件。" \
+            --notes "## Fabric 26.4 适配"$'\n\n'"新增独立的 Minecraft 26.4 构建，适配界面渲染、鼠标坐标和指令解析 API 变动。该构建要求 Fabric Loader 0.20.1 或更新版本、Java 25，并使用 Mod Menu 22.0.0-rc.1 编译。"$'\n\n'"保留 1.21–1.21.5、1.21.6–1.21.11、26.1–26.1.2 和 26.2–26.3 四个版本区间。五个 JAR 均已通过词条覆盖、源码编译、JAR 校验及 ClientCommands／WorldEdit 编译后运行时冒烟验证；26.4 的 Mixin 目标与方法签名已核对。请按游戏版本选择对应文件。" \
             --verify-tag

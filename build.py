@@ -9,7 +9,7 @@ from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.9.0'
+VERSION = '1.9.1'
 
 
 def adapt_list_input(text, kind):
@@ -26,6 +26,7 @@ VARIANTS = {
     'modern': ('1.21.6-1.21.11', '>=1.21.6 <=1.21.11', '0.17.3'),
     'named': ('26.1-26.1.2', ['=26.1', '=26.1.1', '=26.1.2'], '0.19.5'),
     'named-gui': ('26.2-26.3', ['=26.2', '=26.3'], '0.19.5'),
+    'named-26-4': ('26.4', '=26.4', '0.20.1'),
 }
 
 NAMED_SYMBOLS = {
@@ -95,6 +96,34 @@ def adapt_named(source, text):
     return re.sub(pattern, lambda match: NAMED_SYMBOLS[match[0]], text)
 
 
+def adapt_26_4(source, text):
+    """Adapt the 26.4 extraction-only GUI and command parser APIs."""
+    if source == 'CommandListMixin.java':
+        text = text.replace('private ParseResults<?> field_21610;',
+                            'private net.minecraft.commands.SuggestionBox.Result field_21610;')
+        text = text.replace('field_21610.getReader()', 'field_21610.parseResults().getReader()')
+        text = text.replace('method_2373(Lnet/minecraft/class_332;II)V',
+                            'extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;)V')
+    if source == 'CustomLabelsScreen.java':
+        text = text.replace('connection.method_2886().getRoot()',
+                            'connection.commandSuggestions().parse("", connection.getSuggestionsProvider())\n'
+                            '                .parseResults().getContext().getRootNode()')
+        text = text.replace('method_48579(class_332 graphics, int mouseX, int mouseY, float delta)',
+                            'method_48579(class_332 graphics)')
+        text = text.replace('            int hovered = mouseX >= leftX',
+                            '            int mouseX = graphics.mouseX();\n'
+                            '            int mouseY = graphics.mouseY();\n'
+                            '            int hovered = mouseX >= leftX')
+        for widget in ('command', 'chinese', 'saveButton', 'deleteButton'):
+            text = text.replace(f'{widget}.field_22764 = editing;', f'{widget}.setVisible(editing);')
+    if source in ('CustomLabelsScreen.java', 'MenuIntegration.java'):
+        text = re.sub(r'(method_25394\(class_332 (?:graphics|context)), int mouseX, int mouseY, float delta\)',
+                      r'\1)', text)
+        text = re.sub(r'(super\.method_25394\((?:graphics|context)), mouseX, mouseY, delta\)',
+                      r'\1)', text)
+    return text
+
+
 def build(variant, classpath, javac):
     label, versions, loader = VARIANTS[variant]
     named = variant.startswith('named')
@@ -118,9 +147,11 @@ def build(variant, classpath, javac):
                 adapted = adapted.replace('x, y, original);\n            return;', 'x, y, original);\n            return x;')
             if source.name == 'CustomLabelsScreen.java' and (named or variant == 'legacy'):
                 adapted = adapt_list_input(adapted, 'legacy' if variant == 'legacy' else 'named')
+            if variant == 'named-26-4':
+                adapted = adapt_26_4(source.name, adapted)
             if named:
                 adapted = adapt_named(source.name, adapted)
-            if variant == 'named-gui':
+            if variant in ('named-gui', 'named-26-4'):
                 adapted = adapted.replace('minecraft.setScreen(', 'minecraft.gui.setScreen(')
             if adapted != original:
                 temporary_source = work / source.name

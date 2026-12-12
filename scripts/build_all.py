@@ -35,6 +35,7 @@ TARGETS = {
     "modern": Target("1.21.11", "17.0.1", "0.17.3", True),
     "named": Target("26.1", "18.0.2", "0.19.5"),
     "named-gui": Target("26.3", "21.0.3", "0.19.5"),
+    "named-26-4": Target("26.4", "22.0.0-rc.1", "0.20.1"),
 }
 
 
@@ -44,7 +45,7 @@ def download(url, destination):
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".part")
-    request = urllib.request.Request(url, headers={"User-Agent": "zhcommandhints-build/1.9.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "zhcommandhints-build/1.9.1"})
     for attempt in range(1, 4):
         try:
             print(f"Downloading {url}", flush=True)
@@ -142,7 +143,7 @@ def load_build_module():
     return module
 
 
-def validate_jar(path, version, minecraft_dependency):
+def validate_jar(path, version, minecraft_dependency, loader, java_version):
     with ZipFile(path) as package:
         if package.testzip() is not None:
             raise RuntimeError(f"Corrupt JAR: {path}")
@@ -161,6 +162,14 @@ def validate_jar(path, version, minecraft_dependency):
             raise RuntimeError(f"Wrong mod version in {path.name}: {metadata['version']}")
         if metadata["depends"]["minecraft"] != minecraft_dependency:
             raise RuntimeError(f"Wrong Minecraft dependency in {path.name}")
+        if metadata["depends"]["fabricloader"] != f">={loader}":
+            raise RuntimeError(f"Wrong Fabric Loader dependency in {path.name}")
+        if metadata["depends"]["java"] != f">={java_version}":
+            raise RuntimeError(f"Wrong Java dependency in {path.name}")
+        class_data = package.read("local/zhcommandhints/CommandLabels.class")
+        expected_major = 44 + java_version
+        if int.from_bytes(class_data[6:8], "big") != expected_major:
+            raise RuntimeError(f"Wrong Java bytecode version in {path.name}")
         profile = package.read("zhcommandhints-profile.properties").decode("utf-8")
         for key in ("@/ccalc", "@/cfinditem", "@/ctictactoe", "cstopsound/*",
                     "@//set", "@/worldedit", "/brush/paint/forest", "/schem/save/-f"):
@@ -186,7 +195,7 @@ def build_variant(name, module):
     ], cwd=ROOT, check=True)
     label, minecraft_dependency, _ = module.VARIANTS[name]
     output = ROOT / "dist" / f"zh-command-hints-{module.VERSION}-mc{label}.jar"
-    validate_jar(output, module.VERSION, minecraft_dependency)
+    validate_jar(output, module.VERSION, minecraft_dependency, target.loader, 21 if target.remap else 25)
     print(f"OK: {output} ({output.stat().st_size:,} bytes)", flush=True)
 
 

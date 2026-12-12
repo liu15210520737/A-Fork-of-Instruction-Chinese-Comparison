@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "zhcommandhints",
-  "version": "1.9.0",
+  "version": "1.9.1",
   "entrypoints": {"modmenu": ["local.zhcommandhints.MenuIntegration"]},
   "name": "指令汉语对照",
   "icon": "assets/zhcommandhints/icon.png",
