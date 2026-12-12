@@ -44,7 +44,7 @@ def download(url, destination):
         return destination
     destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_suffix(destination.suffix + ".part")
-    request = urllib.request.Request(url, headers={"User-Agent": "zhcommandhints-build/1.8.0"})
+    request = urllib.request.Request(url, headers={"User-Agent": "zhcommandhints-build/1.9.0"})
     for attempt in range(1, 4):
         try:
             print(f"Downloading {url}", flush=True)
@@ -162,7 +162,8 @@ def validate_jar(path, version, minecraft_dependency):
         if metadata["depends"]["minecraft"] != minecraft_dependency:
             raise RuntimeError(f"Wrong Minecraft dependency in {path.name}")
         profile = package.read("zhcommandhints-profile.properties").decode("utf-8")
-        for key in ("@/ccalc", "@/cfinditem", "@/ctictactoe", "cstopsound/*"):
+        for key in ("@/ccalc", "@/cfinditem", "@/ctictactoe", "cstopsound/*",
+                    "@//set", "@/worldedit", "/brush/paint/forest", "/schem/save/-f"):
             if f"{key}=" not in profile:
                 raise RuntimeError(f"{path.name} does not contain {key}")
 

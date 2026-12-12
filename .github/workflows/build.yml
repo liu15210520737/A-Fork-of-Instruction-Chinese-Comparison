@@ -64,5 +64,5 @@ jobs:
           gh release create "$TAG" dist/*.jar \
             --repo "$GITHUB_REPOSITORY" \
             --title "指令汉语对照 $TAG" \
-            --notes "## ClientCommands 适配"$'\n\n'"以 ClientCommands 2.16.5 的指令树为基准，新增根指令、静态子指令、常用选项和双人游戏的中文提示，并加入 ClientCommands 指令树分组。"$'\n\n'"四个 Minecraft 版本区间的 JAR 均已通过词条覆盖检查和源码编译验证。请按游戏版本选择对应文件。" \
+            --notes "## WorldEdit 适配"$'\n\n'"以 WorldEdit 7.4.6 的核心指令树为基准，覆盖根指令、别名、静态子指令、声明选项和常见枚举参数，支持单斜杠、双斜杠及 worldedit 命名空间指令，并加入完整的 WorldEdit 指令树分组。"$'\n\n'"四个 Minecraft 版本区间的 JAR 均已通过词条覆盖检查和源码编译验证。请按游戏版本选择对应文件。" \
             --verify-tag

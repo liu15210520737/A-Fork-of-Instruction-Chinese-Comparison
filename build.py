@@ -9,7 +9,7 @@ from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.8.0'
+VERSION = '1.9.0'
 
 
 def adapt_list_input(text, kind):

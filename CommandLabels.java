@@ -123,6 +123,9 @@ public final class CommandLabels {
         words[0] = commandKey(words[0]);
         words[0] = switch (words[0]) {
             case "/schematic", "schem", "schematic" -> "/schem";
+            case "brush", "br", "/br" -> "/brush";
+            case "snap" -> "snapshot";
+            case "pickaxe", "sp" -> "superpickaxe";
             case "sparkc" -> "spark";
             case "we" -> "worldedit";
             default -> words[0];
@@ -158,6 +161,17 @@ public final class CommandLabels {
             label = ProfileLabels.get("cchorus/" + words[2] + "/block", key);
             if (label != null) return label;
         }
+        // Piston accepts flags after positional arguments, and brush paint/apply
+        // put their literal type after region, radius and density arguments.
+        if (words.length >= 3 && words[0].equals("/schem") && words[1].equals("save")) {
+            label = ProfileLabels.get("/schem/save", key);
+            if (label != null) return label;
+        }
+        if (words.length >= 3 && words[0].equals("/brush")
+                && (words[1].equals("paint") || words[1].equals("apply"))) {
+            label = ProfileLabels.get("/brush/" + words[1], key);
+            if (label != null) return label;
+        }
         if (path.equals("carpet") || path.equals("carpet setdefault") || path.equals("carpet removedefault")) {
             return ProfileLabels.carpetRule(key);
         }
@@ -173,6 +187,7 @@ public final class CommandLabels {
     }
 
     private static String commandKey(String key) {
-        return key.startsWith("minecraft:") ? key.substring("minecraft:".length()) : key;
+        if (key.startsWith("minecraft:")) return key.substring("minecraft:".length());
+        return key.startsWith("worldedit:") ? key.substring("worldedit:".length()) : key;
     }
 }

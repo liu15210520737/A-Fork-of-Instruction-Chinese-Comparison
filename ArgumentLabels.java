@@ -50,7 +50,7 @@ final class ArgumentLabels {
 
         String prefix = input.substring(1, start);
         String[] words = prefix.stripLeading().split("\\s+", 2);
-        String command = words[0].replaceFirst("^minecraft:", "");
+        String command = words[0].replaceFirst("^(?:minecraft|worldedit):", "");
         String unsigned = value.startsWith("!") ? value.substring(1) : value;
         String mode = switch (unsigned) {
             case "survival" -> "生存模式";
@@ -105,9 +105,14 @@ final class ArgumentLabels {
             case "attribute" -> "attribute";
             case "particle", "cparticle" -> "particle";
             case "playsound", "stopsound", "cplaysound", "cstopsound" -> "subtitles";
-            case "cfindbiome" -> "biome";
+            case "cfindbiome", "/setbiome", "/replacebiome" -> "biome";
             case "cenchant" -> "enchantment";
-            default -> prefix.matches("(?s).*@[aenprs]\\[[^\\]]*\\btype=\\s*!?$") ? "entity" : null;
+            case "remove", "rem", "rement" -> "entity";
+            default -> {
+                if (prefix.matches("(?s).*@[aenprs]\\[[^\\]]*\\btype=\\s*!?$")) yield "entity";
+                if (prefix.matches("(?s)^(?:brush|br|/brush|/br) biome\\s+$")) yield "biome";
+                yield null;
+            }
         };
         if (category != null) {
             String name = localized(category + "." + suffix);
