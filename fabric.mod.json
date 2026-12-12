@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "id": "zhcommandhints",
-  "version": "1.6.0",
+  "version": "1.8.0",
   "entrypoints": {"modmenu": ["local.zhcommandhints.MenuIntegration"]},
   "name": "指令汉语对照",
   "icon": "assets/zhcommandhints/icon.png",
-  "description": "聊天框中英双语候选和中文参数提示，涵盖常用原版、Carpet 扩展、Axiom、JourneyMap 等指令。",
+  "description": "聊天框中英双语候选和中文参数提示，涵盖常用原版、ClientCommands、Carpet 扩展、Axiom、JourneyMap 等指令。",
   "environment": "client",
   "mixins": ["zhcommandhints.mixins.json"],
   "depends": {"fabricloader": ">=0.19.2", "minecraft": "=1.21.11", "java": ">=21"}

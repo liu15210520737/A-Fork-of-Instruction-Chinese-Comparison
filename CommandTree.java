@@ -14,13 +14,15 @@ final class CommandTree {
             Map.entry("JourneyMap", words("jm jmc")), Map.entry("Jade", words("jade jadec")),
             Map.entry("Syncmatica", words("syncmatica")), Map.entry("Chunky", words("chunky")),
             Map.entry("spark", words("spark sparkc")), Map.entry("FTB Essentials", words("back home sethome delhome homes rtp tpa tpaccept tpdeny warp warps setwarp delwarp")),
+            Map.entry("ClientCommands", words("calias careastats cauditmixins cbook cbuildinfo ccalc ccalcstack ccallback cchess cdebug cenchant cfunction cgamemode cgive cchorus cconnectfour cparticle cplaysound ccrackrng ccreativetab cstopsound ctp ctellraw ctime ctitle cfindbiome cfindblock cfind cfinditem cfish cfov cfps cgamma cgetdata cghostblock cglow chotbar ckit clisten clook cmap cminesweeper cmote cnote cpermissionlevel cping cplayerinfo cplugins cpos cposteffect cpredictbrushables cpredictloot crelog crender creply cr cshrug csignsearch csnake csnap cstartup ctask ctictactoe ctooltip ctranslate cusagetree cuuid cvar cweather cwe cwiki cwindowsize cwaypoint chat")),
             Map.entry("WorldEdit", words("we worldedit schem schematic /pos1 /pos2 /hpos1 /hpos2 /schem /schematic /paste /copy /cut /rotate /flip /wand /set /replace /undo /redo")));
     private static final Map<String, String> NAMESPACES = Map.ofEntries(
             Map.entry("carpet", "Carpet"), Map.entry("carpet-tis-addition", "Carpet TIS Addition"),
             Map.entry("carpettisaddition", "Carpet TIS Addition"), Map.entry("axiom", "Axiom"),
             Map.entry("journeymap", "JourneyMap"), Map.entry("jade", "Jade"),
             Map.entry("syncmatica", "Syncmatica"), Map.entry("chunky", "Chunky"), Map.entry("spark", "spark"),
-            Map.entry("ftbessentials", "FTB Essentials"), Map.entry("worldedit", "WorldEdit"));
+            Map.entry("ftbessentials", "FTB Essentials"), Map.entry("worldedit", "WorldEdit"),
+            Map.entry("clientcommands", "ClientCommands"));
     private static final Group VANILLA_GROUP = new Group(0, "原版");
     private static final Group UNKNOWN_GROUP = new Group(2, "来源未识别");
     private static final Comparator<Group> GROUP_ORDER = Comparator.comparingInt(Group::rank)

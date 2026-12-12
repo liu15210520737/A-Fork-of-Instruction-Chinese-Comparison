@@ -33,7 +33,7 @@ final class ArgumentLabels {
                 case "y=" -> "起点 Y 坐标";
                 case "z=" -> "起点 Z 坐标";
                 case "x_rotation=" -> "俯仰角范围";
-                case "y_rotation=" -> "水平旋转角范围";
+                case "y_rotation=" -> "水平角范围";
                 default -> null;
             };
         }
@@ -60,6 +60,7 @@ final class ArgumentLabels {
             default -> null;
         };
         if (mode != null && (command.equals("gamemode") || command.equals("defaultgamemode")
+                || command.equals("cgamemode")
                 || prefix.matches("(?s).*@[aenprs]\\[[^\\]]*\\bgamemode=\\s*!?$"))) {
             return value.startsWith("!") ? "排除" + mode : mode;
         }
@@ -86,10 +87,10 @@ final class ArgumentLabels {
             case "difficulty normal" -> "普通难度";
             case "difficulty hard" -> "困难难度";
             case "fill replace", "setblock replace", "clone replace" -> "替换";
-            case "fill destroy", "setblock destroy" -> "破坏原方块";
-            case "fill keep", "setblock keep" -> "保留原方块";
-            case "fill hollow" -> "中空填充";
-            case "fill outline" -> "仅填充外壳";
+            case "fill destroy", "setblock destroy", "clone destroy" -> "破坏原方块";
+            case "fill keep", "setblock keep", "clone keep" -> "保留空气";
+            case "fill hollow", "setblock hollow", "clone hollow" -> "中空填充";
+            case "fill outline", "setblock outline", "clone outline" -> "仅填充轮廓";
             default -> null;
         };
         if (literal != null) return literal;
@@ -102,8 +103,10 @@ final class ArgumentLabels {
             case "effect" -> "effect";
             case "enchant" -> "enchantment";
             case "attribute" -> "attribute";
-            case "particle" -> "particle";
-            case "playsound", "stopsound" -> "subtitles";
+            case "particle", "cparticle" -> "particle";
+            case "playsound", "stopsound", "cplaysound", "cstopsound" -> "subtitles";
+            case "cfindbiome" -> "biome";
+            case "cenchant" -> "enchantment";
             default -> prefix.matches("(?s).*@[aenprs]\\[[^\\]]*\\btype=\\s*!?$") ? "entity" : null;
         };
         if (category != null) {
