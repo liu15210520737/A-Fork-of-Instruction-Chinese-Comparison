@@ -9,7 +9,7 @@ from uuid import uuid4
 from zipfile import ZipFile, ZIP_DEFLATED
 
 ROOT = Path(__file__).resolve().parent
-VERSION = '1.7.8'
+VERSION = '1.8.0'
 
 
 def adapt_list_input(text, kind):
@@ -45,11 +45,11 @@ NAMED_SYMBOLS = {
     'field_24360': 'EMPTY', 'method_36139': 'withColor', 'method_10982': 'withItalic',
     'method_25426': 'init', 'method_25394': 'extractRenderState', 'method_25419': 'onClose',
     'method_46430': 'builder', 'method_46434': 'bounds', 'method_46431': 'build',
-    'method_37063': 'addRenderableWidget', 'method_25355': 'setMessage',
-    'method_25300': 'centeredText', 'method_27534': 'centeredText', 'method_27535': 'text',
+    'method_37063': 'addRenderableWidget', 'method_25355': 'setMessage', 'method_25300': 'centeredText',
+    'method_27523': 'plainSubstrByWidth', 'method_27534': 'centeredText', 'method_27535': 'text',
     'field_22787': 'minecraft', 'field_22789': 'this.width', 'field_22790': 'this.height',
     'field_22793': 'font', 'method_1507': 'setScreen', 'method_27523': 'plainSubstrByWidth',
-    'method_1852': 'setValue', 'method_1863': 'setResponder', 'method_1880': 'setMaxLength',
+    'method_1852': 'getValue', 'method_1863': 'setResponder', 'method_1880': 'setMaxLength',
     'method_1562': 'getConnection', 'method_2886': 'getCommands', 'method_25401': 'mouseScrolled',
     'field_22763': 'active', 'field_22764': 'visible',
     'field_21610': 'currentParse', 'field_2768': 'originalContents', 'field_21615': 'this$0',
